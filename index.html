@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة أساطير الكرة - العصر الذهبي</title>
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-dark: #aa7c11;
+            --bg-black: #0a0a0a;
+            --card-black: #141414;
+            --border-gold: #443410;
+            --text-light: #f5f5f5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(180deg, #1f1a08 0%, #0a0a0a 100%);
+            border-bottom: 2px solid var(--gold);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-placeholder {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #000;
+            box-shadow: 0 0 15px var(--gold);
+        }
+
+        .logo-title {
+            color: var(--gold);
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+        }
+
+        nav {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: linear-gradient(180deg, #2a220e 0%, #141414 100%);
+            color: var(--gold-light);
+            border: 1px solid var(--gold);
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .nav-btn:hover {
+            background: var(--gold);
+            color: #000;
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        .main-container {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .grid-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--card-black);
+            border: 1px solid var(--gold-dark);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .card-title {
+            color: var(--gold);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-gold);
+            padding-bottom: 0.5rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: var(--card-black);
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn {
+            background: linear-gradient(180deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: #000;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            filter: brightness(1.2);
+            box-shadow: 0 0 12px var(--gold);
+        }
+
+        .box-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .deal-box {
+            background: #1f1f1f;
+            border: 2px solid var(--gold);
+            color: var(--gold-light);
+            padding: 15px;
+            text-align: center;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .deal-box.opened {
+            background: #333;
+            border-color: #666;
+            color: #888;
+            cursor: not-allowed;
+        }
+
+        input[type="text"], select, input[type="range"] {
+            width: 100%;
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            border-radius: 6px;
+            border: 1px solid var(--gold-dark);
+            background: #000;
+            color: var(--gold-light);
+        }
+
+        .poem-text {
+            line-height: 2.2;
+            text-align: center;
+            font-style: italic;
+            color: var(--gold-light);
+            font-size: 1.1rem;
+        }
+
+        .list-item {
+            background: #1a1a1a;
+            border: 1px solid var(--border-gold);
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-placeholder">🏆</div>
+            <h2 class="logo-title">منصة أساطير الكرة</h2>
+        </div>
+        <nav>
+            <button class="nav-btn" onclick="openModal('friendsModal')">👥 الأصدقاء</button>
+            <button class="nav-btn" onclick="openModal('inboxModal')">📬 البريد الوارد</button>
+            <button class="nav-btn" onclick="openModal('eventsModal')">🔥 الأحداث</button>
+            <button class="nav-btn" onclick="openModal('poemModal')">📜 شرح الموقع</button>
+            <button class="nav-btn" onclick="openModal('settingsModal')">⚙️ الإعدادات</button>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <div class="grid-sections">
+            <div class="card">
+                <h3 class="card-title">🎮 لعبة DEAL OR NO DEAL</h3>
+                <p>تحدي الصناديق لشخصين على نفس الجهاز (فتح صندوقين لكل مركز)</p>
+                <button class="btn" onclick="startDealGame()">بدء اللعبة</button>
+            </div>
+            <div class="card">
+                <h3 class="card-title">🏆 مزاد برو ماكس (11 لاعب)</h3>
+                <p>المزاد الكامل على التشكيلة الأساسية 11 لاعب</p>
+                <button class="btn" onclick="startAuction(11)">بدء المزاد (11 لاعب)</button>
+            </div>
+            <div class="card">
+                <h3 class="card-title">⚽ الملعب الخماسي</h3>
+                <p>مزاد مصغر وسريع على 5 لاعبين فقط</p>
+                <button class="btn" onclick="startAuction(5)">بدء الملعب الخماسي</button>
+            </div>
+            <div class="card">
+                <h3 class="card-title">🌐 غرفة الأونلاين</h3>
+                <p>الاتصال والتنافس المباشر بين الخصوم</p>
+                <button class="btn" onclick="alert('جاري الاتصال بالغرفة الأونلاين...')">دخول الغرفة</button>
+            </div>
+        </div>
+
+        <!-- منطقة اللعبة الديناميكية -->
+        <div id="gameArea" class="card" style="display:none;"></div>
+    </div>
+
+    <!-- Modals (النوافذ المنبثقة) -->
+    <div id="friendsModal" class="modal">
+        <div class="modal-content">
+            <h3 class="card-title">👥 قائمة الأصدقاء</h3>
+            <p style="margin: 10px 0;">المعرف الخاص بك (ID): <strong id="myId" style="color:var(--gold)">9841029481203948</strong></p>
+            <input type="text" id="friendIdInput" placeholder="أدخل ID صديقك هنا...">
+            <button class="btn" onclick="sendFriendRequest()">إرسال طلب صداقة</button>
+            <button class="btn" style="background:#444; color:#fff;" onclick="closeModal('friendsModal')">إغلاق</button>
+        </div>
+    </div>
+
+    <div id="inboxModal" class="modal">
+        <div class="modal-content">
+            <h3 class="card-title">📬 البريد الوارد</h3>
+            <div id="inboxList" style="margin:15px 0;">
+                <p>لا توجد رسائل جديدة حالياً.</p>
+            </div>
+            <button class="btn" style="background:#444; color:#fff;" onclick="closeModal('inboxModal')">إغلاق</button>
+        </div>
+    </div>
+
+    <div id="eventsModal" class="modal">
+        <div class="modal-content">
+            <h3 class="card-title">🔥 قسم الأحداث</h3>
+            <div class="card" style="margin-top:10px;">
+                <h4 style="color:var(--gold);">حدث الدوري الإسباني <span style="background:var(--gold-dark); color:#fff; padding:2px 8px; border-radius:4px; font-size:0.8rem;">فعال الآن</span></h4>
+                <div style="margin-top:10px;">
+                    <button class="btn" onclick="showWeek1()">الأسبوع 1 (مفتوح)</button>
+                    <button class="btn" style="background:#333; color:#777;" disabled>الأسبوع 2 (قريباً)</button>
+                    <button class="btn" style="background:#333; color:#777;" disabled>الأسبوع 3 (قريباً)</button>
+                    <button class="btn" style="background:#333; color:#777;" disabled>الأسبوع 4 (قريباً)</button>
+                </div>
+            </div>
+            <button class="btn" style="background:#444; color:#fff; margin-top:10px;" onclick="closeModal('eventsModal')">إغلاق</button>
+        </div>
+    </div>
+
+    <div id="poemModal" class="modal">
+        <div class="modal-content">
+            <h3 class="card-title">📜 شرح الموقع</h3>
+            <div class="poem-text">
+                أهلاً بفرسان التحدي والملعب<br>
+                في موقعٍ فيه الأسطورةُ تُلعب<br>
+                من ديل أور نو ديل بفتح الصناديق<br>
+                تختار أبطالاً يضيئون الطريق<br>
+                أو في المزاد برو ماكس تجمع شملك<br>
+                أحد عشر لاعباً تُثبت قدرتك<br>
+                اختر كابتن الفريق بحكمة وذكاء<br>
+                لترى النتيجة والإحصاء في العلياء!
+            </div>
+            <button class="btn" style="background:#444; color:#fff; margin-top:15px;" onclick="closeModal('poemModal')">إغلاق</button>
+        </div>
+    </div>
+
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <h3 class="card-title">⚙️ الإعدادات</h3>
+            <label style="color:var(--gold);">مستوى صوت الموقع:</label>
+            <input type="range" min="0" max="100" value="80">
+            
+            <label style="color:var(--gold); margin-top:10px; display:block;">صعوبة الروبوت:</label>
+            <select>
+                <option>مبتدئ</option>
+                <option>هاوي</option>
+                <option>نصف محترف</option>
+                <option>محترف</option>
+                <option>عالمي</option>
+                <option>أسطوري</option>
+            </select>
+            <button class="btn" onclick="closeModal('settingsModal')">حفظ الإعدادات</button>
+        </div>
+    </div>
+
+    <script>
+        // قاعدة بيانات اللاعبين الكاملة والدقيقة بدون أي اختصار
+        const playersData = {
+            GK: [
+                { name: "ليف ياشين", ovr: 99 }, { name: "جانلويجى بوفون", ovr: 99 }, { name: "ايكر كاسياس", ovr: 99 },
+                { name: "بيتر تشيك", ovr: 98 }, { name: "بيتر شمايكل", ovr: 98 }, { name: "إدوين فاندار سار", ovr: 98 },
+                { name: "ديفيد دى خيا", ovr: 98 }, { name: "تيبوا كورتوا", ovr: 98 }, { name: "اليسون بيكر", ovr: 97 },
+                { name: "ديدا", ovr: 97 }, { name: "إديرسون", ovr: 95 }, { name: "جانلويجى دوناروما", ovr: 94 },
+                { name: "ديفيد رايا", ovr: 94 }, { name: "عصام الحضرى", ovr: 93 }, { name: "محمد الشناوى", ovr: 89 },
+                { name: "مصطفى شوبير", ovr: 87 }, { name: "أحمد الشناوى", ovr: 82 }, { name: "اندريه اونانا", ovr: 79 }
+            ],
+            LB: [
+                { name: "روبيرتو كارلوس", ovr: 99 }, { name: "مارسيلو", ovr: 99 }, { name: "فيليب لام", ovr: 99 },
+                { name: "زامبيروتا", ovr: 98 }, { name: "نونو مينديش", ovr: 95 }, { name: "مارك كوكوريا", ovr: 95 },
+                { name: "أحمد فتوح", ovr: 83 }, { name: "هاتو", ovr: 78 }
+            ],
+            CB: [
+                { name: "باولو مالدينى", ovr: 99 }, { name: "فيرجيل فان دايك", ovr: 99 }, { name: "فرانز بيكنباور", ovr: 99 },
+                { name: "فرانكو باريزى", ovr: 99 }, { name: "فابيو كانفارو", ovr: 99 }, { name: "كيلينى", ovr: 99 },
+                { name: "بوبى مور", ovr: 99 }, { name: "ريو فيرديناند", ovr: 98 }, { name: "جون تيرى", ovr: 98 },
+                { name: "جابريال مجاليش", ovr: 95 }, { name: "ويليان ساليبا", ovr: 94 }, { name: "دين هاوسين", ovr: 93 },
+                { name: "ابراهيما كوناتى", ovr: 92 }, { name: "ماركينيوس", ovr: 93 }, { name: "وائل جمعة", ovr: 93 },
+                { name: "إبراهيم حسن", ovr: 93 }, { name: "ياسر ابراهيم", ovr: 84 }, { name: "رامى رابيعا", ovr: 83 },
+                { name: "إريك داير", ovr: 80 }, { name: "هارى ماجواير", ovr: 78 }
+            ],
+            RB: [
+                { name: "كافو", ovr: 99 }, { name: "زانيتى", ovr: 99 }, { name: "دانيل كارفاخال", ovr: 99 },
+                { name: "دانى الفيس", ovr: 99 }, { name: "ارنولد", ovr: 95 }, { name: "نصير مازراوى", ovr: 85 },
+                { name: "محمد هانى", ovr: 83 }, { name: "ديجو دالوت", ovr: 80 }
+            ],
+            CM: [
+                { name: "زين الدين زيدان", ovr: 99 }, { name: "رود خوليت", ovr: 99 }, { name: "لوثار ماتيوس", ovr: 99 },
+                { name: "باتريك فييرا", ovr: 99 }, { name: "تونى كروس", ovr: 99 }, { name: "اندريس انيستا", ovr: 99 },
+                { name: "لوكا مودريتش", ovr: 99 }, { name: "اتشافى هيرناندز", ovr: 99 }, { name: "اتشابى الونسو", ovr: 99 },
+                { name: "مايكل بالاك", ovr: 98 }, { name: "كلارنس سيدروف", ovr: 98 }, { name: "جود بيلنجهام", ovr: 96 },
+                { name: "بيدرى", ovr: 96 }, { name: "بيرناندو سيلفا", ovr: 94 }, { name: "جافى", ovr: 92 },
+                { name: "الخطيب", ovr: 94 }, { name: "إمام عاشور", ovr: 87 }, { name: "فرانك رايكارد", ovr: 98 }
+            ],
+            CAM: [
+                { name: "يوهان كرويف", ovr: 99 }, { name: "كاكا", ovr: 99 }, { name: "ديجو مارادونا", ovr: 99 },
+                { name: "زيكو", ovr: 99 }, { name: "روبيرت باجيو", ovr: 99 }, { name: "ميشيل بلاتينى", ovr: 99 },
+                { name: "جورجى هاجى", ovr: 97 }, { name: "كيفين دى بروين", ovr: 97 }, { name: "فلوريان فيرتز", ovr: 95 }, { name: "جمال موسيالا", ovr: 94 }, { name: "ايسكو", ovr: 91 },
+                { name: "فيليبى كوتينيو", ovr: 90 }, { name: "ديلى الى", ovr: 81 }, { name: "لينغارد", ovr: 79 }
+            ],
+            RW: [
+                { name: "ليونيل ميسي", ovr: 99 }, { name: "لويس فيجو", ovr: 99 }, { name: "جورج بيست", ovr: 99 },
+                { name: "محمد صلاح", ovr: 99 }, { name: "جارينشيا", ovr: 99 }, { name: "جارزينيو", ovr: 99 },
+                { name: "بوكايو ساكا", ovr: 85 }, { name: "لامين يامال", ovr: 87 }, { name: "عثمان ديمبيلى", ovr: 87 },
+                { name: "مايكل اوليسي", ovr: 87 }, { name: "أنتونى", ovr: 83 }, { name: "سيرج غنابرى", ovr: 82 },
+                { name: "سانشو", ovr: 80 }
+            ],
+            LW: [
+                { name: "كريستيانو رونالدو", ovr: 99 }, { name: "نيمار", ovr: 99 }, { name: "رونالدينيو", ovr: 99 },
+                { name: "ريفالدو", ovr: 99 }, { name: "هازارد", ovr: 99 }, { name: "كفارتسخيليا", ovr: 96 },
+                { name: "فينيسيوس جونيور", ovr: 96 }, { name: "ماركوس راشفورد", ovr: 82 }, { name: "انسوا فاتى", ovr: 80 },
+                { name: "رحيم سترلينح", ovr: 80 }
+            ],
+            ST: [
+                { name: "رونالدو الظاهرة", ovr: 99 }, { name: "فان باستين", ovr: 99 }, { name: "غيرد مولر", ovr: 99 },
+                { name: "اوزيبيو", ovr: 99 }, { name: "تييرى هنرى", ovr: 99 }, { name: "كريم بنزيما", ovr: 99 },
+                { name: "زلاتان ابراهيموفيتش", ovr: 99 }, { name: "كيليان امبابى", ovr: 98 }, { name: "هارى كين", ovr: 97 },
+                { name: "فيكتور جيوكيريس", ovr: 95 }, { name: "لوكاكو", ovr: 84 }, { name: "الفارو موراتا", ovr: 82 }
+            ]
+        };
+
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        function sendFriendRequest() {
+            const id = document.getElementById('friendIdInput').value;
+            if (id) {
+                alert('تم إرسال طلب الصداقة بنجاح للـ ID: ' + id);
+                document.getElementById('friendIdInput').value = '';
+                closeModal('friendsModal');
+            }
+        }
+
+        function showWeek1() {
+            alert("لاعبين الأسبوع 1 المتاحين:\n- ديفيد بيكهام (101 CM)\n- رافينيا (100 RW)\n- فينيسيوس (100 LW)\n- مايكل لاودروب (101 CAM)");
+        }
+
+        // محرك لعبة DEAL OR NO DEAL
+        function startDealGame() {
+            const area = document.getElementById('gameArea');
+            area.style.display = 'block';
+            area.innerHTML = `
+                <h3 class="card-title">لعبة DEAL OR NO DEAL (لاعبين)</h3>
+                <p>يجب فتح صندوقين من كل مركز لكل لاعب:</p>
+                <div style="display:flex; justify-content:space-between; gap:20px; margin-top:15px; flex-wrap:wrap;">
+                    <div style="flex:1; min-width:250px;">
+                        <h4 style="color:var(--gold);">اللاعب الأول</h4>
+                        ${renderDealPositions('P1')}
+                    </div>
+                    <div style="flex:1; min-width:250px;">
+                        <h4 style="color:var(--gold);">اللاعب الثاني</h4>
+                        ${renderDealPositions('P2')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderDealPositions(player) {
+            const pos = ['حراسة', 'دفاع', 'وسط', 'وسط مهاجم', 'هجوم'];
+            return pos.map(p => `
+                <div style="margin:10px 0;">
+                    <small style="color:var(--gold-light);">${p}</small>
+                    <div class="box-grid">
+                        <div class="deal-box" onclick="openBox(this)">1</div>
+                        <div class="deal-box" onclick="openBox(this)">2</div>
+                        <div class="deal-box" onclick="openBox(this)">3</div>
+                        <div class="deal-box" onclick="openBox(this)">4</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openBox(el) {
+            if (!el.classList.contains('opened')) {
+                el.classList.add('opened');
+                el.innerText = 'مفتوح';
+            }
+        }
+
+        // محرك المزاد المباشر (قائمة بسيطة ورائعة)
+        function startAuction(type) {
+            const area = document.getElementById('gameArea');
+            area.style.display = 'block';
+            const positions = type === 11 
+                ? ['GK', 'LB', 'CB1', 'CB2', 'RB', 'CM1', 'CM2', 'CAM', 'RW', 'LW', 'ST']
+                : ['GK', 'DEF', 'MID', 'ATT1', 'ATT2'];
+
+            area.innerHTML = `
+                <h3 class="card-title">${type === 11 ? 'مزاد برو ماكس 11 لاعب' : 'الملعب الخماسي'}</h3>
+                <p style="margin-bottom:15px;">جاري اختيار المراكز للمزاد:</p>
+                <div id="auctionList">
+                    ${positions.map(pos => `
+                        <div class="list-item">
+                            <strong>مركز ${pos}:</strong> في انتظار المزايدة...
+                        </div>
+                    `).join('')}
+                </div>
+                <button class="btn" onclick="finishAuction()">إنهاء المزاد والتوجيه لاختيار الكابتن</button>
+            `;
+        }
+
+        function finishAuction() {
+            const area = document.getElementById('gameArea');
+            area.innerHTML = `
+                <h3 class="card-title">اختيار كابتن الفريق</h3>
+                <p>اختر كابتن الفريق لكل تشكيلة قبل عرض النتائج:</p>
+                <select id="captainSelect">
+                    <option>كابتن الفريق الأول</option>
+                    <option>كابتن الفريق الثاني</option>
+                </select>
+                <button class="btn" onclick="showMatchResults()">عرض نتيجة المباراة والإحصائيات</button>
+            `;
+        }
+
+        function showMatchResults() {
+            const scores = ['0-0', '1-0', '1-1', '2-1', '2-2', '3-2', '3-3', '3-1', '4-1', '5-2', '5-1', '6-1', '6-2', '7-1', '8-2'];
+            const finalScore = scores[Math.floor(Math.random() * scores.length)];
+            const area = document.getElementById('gameArea');
+            
+            area.innerHTML = `
+                <h3 class="card-title" style="text-align:center; font-size:1.8rem;">نتيجة المباراة النهائية</h3>
+                <div style="text-align:center; font-size:3.5rem; color:var(--gold); font-weight:bold; margin:15px 0; text-shadow:0 0 10px var(--gold);">${finalScore}</div>
+                
+                <div class="card" style="margin-bottom:15px;">
+                    <h4 style="color:var(--gold); margin-bottom:10px;">إحصائيات المباراة الكاملة</h4>
+                    <div style="line-height:2;">
+                        <p>⚽ هدف في الدقيقة: <strong>${Math.floor(Math.random()*90)+1}'</strong></p>
+                        <p>👤 صاحب الهدف: <strong>أسطورة المزاد</strong></p>
+                        <p>🎯 الصانع: <strong>صانع الألعاب</strong></p>
+                        <p>🌟 رجل المباراة: <strong>الحارس الأسطوري</strong></p>
+                    </div>
+                </div>
+                
+                <button class="btn" onclick="alert('تم إرسال نتيجة المباراة لأصدقائك!')">إرسال النتيجة للأصدقاء</button>
+                <button class="btn" style="background:#444; color:#fff; margin-top:5px;" onclick="location.reload()">الذهاب إلى الصفحة الرئيسية</button>
+            `;
+        }
+    </script>
+</body>
+</html>
